@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Zomato</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background-color: bisque;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .top {
+            background-color: red;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+            cursor: pointer;
+        }
+
+        select {
+            width: 280px;
+            height: 45px;
+            padding: 8px;
+            font-size: 15px;
+            border-radius: 6px;
+            border: none;
+            outline: none;
+        }
+        .brands {
+            text-align: center;
+            padding: 40px;
+            background-color: white;
+            margin-top: 20px;
+        }
+
+        .brand-list {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            width: 120px;
+            text-align: center;
+        }
+
+        .brand img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 1px solid beige;
+            background-color: beige;
+        }
+
+        .brand p {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .foods {
+            text-align: center;
+            padding: 40px;
+            background-color: white;
+            margin-top: 20px;
+        }
+
+        .food-list {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .food-card {
+            width: 250px;
+        }
+
+        .food-card img {
+            width: 200px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .food-card p {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .login-page {
+            height: 100vh;
+            padding-top: 100px;
+        }
+
+        .login-box {
+            background: white;
+            width: 300px;
+            margin: auto;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        .login-box input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid white;
+        }
+
+        .login-box button {
+            padding: 10px 20px;
+            background-color: red;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+<div id="homePage">
+
+    <div class="top">
+        <div class="navbar">
+            <div>Get the App</div>
+            <div>
+                <a onclick="showLogin()">Login</a>
+                <a onclick="showLogin()">Sign Up</a>
+            </div>
+        </div>
+
+        <h1>Zomato</h1>
+        <p>Discover the best food near you</p>
+
+        <select >
+            <option value="">📍Enter location</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Bangalore">Bangalore</option>
+            <option value="Coimbatore">Coimbatore</option>
+            <option value="Madurai">Madurai</option>
+        </select>
+        <select >
+            <option value="">🥗Search food</option>
+            <option value="Biryani">Biryani</option>
+            <option value="Pizza">Pizza</option>
+            <option value="Burger">Burger</option>
+            <option value="Dosa">Dosa</option>
+        </select>
+
+    </div>
+
+    <div class="brands">
+        <h2>Top Brands</h2>
+
+        <div class="brand-list">
+            <div class="brand">
+                <img src="https://upload.wikimedia.org/wikipedia/sco/b/bf/KFC_logo.svg">
+                <p>KFC</p>
+            </div>
+
+            <div class="brand">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/8/85/Burger_King_logo_%281999%29.svg">
+                <p>Burger King</p>
+            </div>
+
+            <div class="brand">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/7/74/Dominos_pizza_logo.svg">
+                <p>Domino's</p>
+            </div>
+
+            <div class="brand">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/d/d2/Pizza_Hut_logo.svg">
+                <p>Pizza Hut</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="foods">
+        <h2>Popular Foods</h2>
+
+        <div class="food-list">
+            <div class="food-card">
+                <img src="https://images.unsplash.com/photo-1505250469679-203ad9ced0cb">
+                <p>Ice Cream</p>
+            </div>
+
+            <div class="food-card">
+                <img src="https://images.unsplash.com/photo-1600628422019-48d9c2c9d0f7">
+                <p>Biryani</p>
+            </div>
+
+            <div class="food-card">
+                <img src="https://images.unsplash.com/photo-1626078298357-5f1fdbaf6a3c">
+                <p>Parotta</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div id="loginPage" class="login-page hidden">
+    <div class="login-box">
+        <h2>Login</h2>
+        <input type="text" placeholder="Username">
+        <input type="password" placeholder="Password">
+        <button onclick="loginAlert()">Login</button><br><br>
+        <a onclick="goHome()">Back to Home</a>
+    </div>
+</div>
+
+<script>
+    function showLogin() {
+        document.getElementById("homePage").classList.add("hidden");
+        document.getElementById("loginPage").classList.remove("hidden");
+    }
+    function goHome() {
+        document.getElementById("loginPage").classList.add("hidden");
+        document.getElementById("homePage").classList.remove("hidden");
+    }
+    function loginAlert() {
+        alert("Login button clicked!");
+    }
+</script>
+
+</body>
+</html>
